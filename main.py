@@ -138,6 +138,7 @@ def upload_and_start_test(file_path, user_email, api_key, upload_timeout):
 
     except requests.exceptions.HTTPError as e:
         status = e.response.status_code if e.response is not None else "unknown"
+        message = ""
         try:
             err_json = e.response.json()
             message = err_json.get("message", "").lower()
